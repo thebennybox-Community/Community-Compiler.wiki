@@ -1,78 +1,82 @@
 # Opcodes:
 
-Byte | Code           | English                | Description
----- | -------------- | ---------------------- | --------------------------------------------
-0xFF | `NOOP`         | No Operation           | Nothing
-0x0? |                | **Push Numeric**       |
-0x00 | `PU08`         | Push u8                | Push u8
-0x01 | `PU16`         | Push u16               | Push u16
-0x02 | `PU32`         | Push u32               | Push u32
-0x03 | `PU64`         | Push u64               | Push u64
-0x04 | `PI08`         | Push i8                | Push i8
-0x05 | `PI16`         | Push i16               | Push i16
-0x06 | `PI32`         | Push i32               | Push i32
-0x07 | `PI64`         | Push i64               | Push i64
-0x08 | `PF32`         | Push f32               | Push f32
-0x09 | `PF64`         | Push f64               | Push f64
-0x1? |                | **Push Misc**          |
-0x10 | `PTRU`         | Push true              | Push true
-0x11 | `PFLS`         | Push false             | Push false
-0x12 | `PSTR`         | Push str               | Push str
-0x13 | `PFUN`         | Push function          | Push function
-0x14 | `PLBL`         | Push Label             | Push label
-0x2? |                | **Stack Operations**   |
-0x20 | `CAST [type]`  | Cast                   | Pop the top and cast it to `type`
-0x21 | `DELE`         | Delete                 | Delete the top off the stack
-0x22 | `SWAP`         | Swap                   | Swap the top two elements on the stack
-0x23 | `DUPE`         | Duplicate              | Duplicate the item on top of the stack
-0x3? |                | **Comparison**         |
-0x30 | `CMPE`         | Compare Equal          | Push `pop() == pop()`
-0x31 | `CMPG`         | Compare Greater Than   | Push `pop() > pop()`
-0x32 | `CPGE`         | Compare Greater Than   | Push `pop() > pop()`
-0x33 | `CMPL`         | Compare Less Than      | Push `pop() < pop()`
-0x34 | `CPLE`         | Compare Less Than      | Push `pop() < pop()`
-0x41 |                | **Functions/Labels**   |
-0x40 | `LABL [name]`  | Label                  | Define a label
-0x41 | `FUNC [name]`  | Function               | Define a function
-0x42 | `RETN`         | Return                 | Return
-0x43 | `CALL [name]`  | Call                   | Call a function (label)
-0x44 | `CALS [types]` | Call Stack             | Pop a function off the stack and call it
-0x5? |                | **Jump**               |
-0x50 | `JUMP [label]` | Jump                   | Jump to a label
-0x51 | `JEQZ [label]` | Jump Equal Zero        | Jump to a label if `pop() == 0`
-0x52 | `JNEZ [label]` | Jump Not Equal Zero    | Jump to a label if `pop() != 0`
-0x6? |                | **Memory Operations**  |
-0x60 | `LLOC [name]`  | Load Local             | Push local named `name`
-0x61 | `SLOC [name]`  | Store Local            | Pop and store local named `name`
-0x62 | `ADRL [name]`  | Address Local          | Push address of local named `name`
-0x63 | `LARG [name]`  | Load Argument          | Push argument named `name`
-0x64 | `SARG [name]`  | Store Argument         | Pop and store argument named `name`
-0x65 | `ADRA [name]`  | Address Argument       | Push address of argument named `name`
-0x66 | `LGLO [name]`  | Load Global            | Push global named `name`
-0x67 | `SGLO [name]`  | Store Global           | Pop and store global named `name`
-0x68 | `ADRG [name]`  | Address Global         | Push address of global named `name`
-0x69 | `READ`         | Read                   | Pop a pointer, push the value at it
-0x6A | `WRIT`         | Write                  | Pop a pointer `p`, pop `a`, write `a` to `p`
-07?  |                | **Integer Arithmetic** |
-0x70 | `IADD`         | Integer Add            | Push `pop() + pop()`
-0x71 | `ISUB`         | Integer Subtract       | Push `pop() - pop()`
-0x72 | `IMUL`         | Integer Multiply       | Push `pop() * pop()`
-0x73 | `IDIV`         | Integer Divide         | Push `pop() / pop()`
-0x74 | `IMOD`         | Integer Remainder      | Push `pop() % pop()`
-0x75 | `INEG`         | Integer Negate         | Push `-pop()`
-0x8? |                | **Float Arithmetic**   |
-0x80 | `FADD`         | Float Add              | Push `pop() + pop()`
-0x81 | `FSUB`         | Float Subtract         | Push `pop() - pop()`
-0x82 | `FMUL`         | Float Multiply         | Push `pop() * pop()`
-0x83 | `FDIV`         | Float Divide           | Push `pop() / pop()`
-0x84 | `FMOD`         | Float Remainder        | Push `pop() % pop()`
-0x85 | `FNEG`         | Float Negate           | Push `-pop()`
-0x9? |                | **Bitwise**            |
-0x90 | `BSHL`         | Bitwise Left Shift     | Push `pop() << pop()`
-0x91 | `BSHR`         | Bitwise Right Shift    | Push `pop() >> pop()`
-0x92 | `BAND`         | Bitwise And            | Push `pop() & pop()`
-0x93 | `BWOR`         | Bitwise Or             | Push `pop() or pop()`
-0x94 | `BXOR`         | Bitwise Xor            | Push `pop() ^ pop()`
+Byte | Code           | English                 | Description
+---- | -------------- | ----------------------- | --------------------------------------------
+0xFF | `NOOP`         | No Operation            | Nothing
+0x0? |                | **Push Numeric**        |
+0x00 | `PU08`         | Push u8                 | Push u8
+0x01 | `PU16`         | Push u16                | Push u16
+0x02 | `PU32`         | Push u32                | Push u32
+0x03 | `PU64`         | Push u64                | Push u64
+0x04 | `PI08`         | Push i8                 | Push i8
+0x05 | `PI16`         | Push i16                | Push i16
+0x06 | `PI32`         | Push i32                | Push i32
+0x07 | `PI64`         | Push i64                | Push i64
+0x08 | `PF32`         | Push f32                | Push f32
+0x09 | `PF64`         | Push f64                | Push f64
+0x1? |                | **Push Misc**           |
+0x10 | `PTRU`         | Push true               | Push true
+0x11 | `PFLS`         | Push false              | Push false
+0x12 | `PSTR`         | Push str                | Push str
+0x13 | `PFUN`         | Push function           | Push function
+0x14 | `PLBL`         | Push Label              | Push label
+0x2? |                | **Stack Operations**    |
+0x20 | `CAST [type]`  | Cast                    | Pop the top and cast it to `type`
+0x21 | `DELE`         | Delete                  | Delete the top off the stack
+0x22 | `SWAP`         | Swap                    | Swap the top two elements on the stack
+0x23 | `DUPE`         | Duplicate               | Duplicate the item on top of the stack
+0x3? |                | **Comparison**          |
+0x30 | `CMPE`         | Compare Equal           | Push `pop() == pop()`
+0x31 | `CMPG`         | Compare Greater Than    | Push `pop() > pop()`
+0x32 | `CPGE`         | Compare Greater Than    | Push `pop() > pop()`
+0x33 | `CMPL`         | Compare Less Than       | Push `pop() < pop()`
+0x34 | `CPLE`         | Compare Less Than       | Push `pop() < pop()`
+0x4? |                | **Functions**           |
+0x40 | `FUNC [name]`  | Function                | Define a function
+0x41 | `RETN`         | Return                  | Return
+0x42 | `CALL [name]`  | Call                    | Call a function (label)
+0x43 | `CALS [types]` | Call Stack              | Pop a function off the stack and call it
+0x5? |                | **Jump**                |
+0x50 | `LABL [name]`  | Label                   | Define a label
+0x51 | `JUMP [label]` | Jump                    | Jump to a label
+0x52 | `JEQZ [label]` | Jump Equal Zero         | Jump to a label if `pop() == 0`
+0x53 | `JNEZ [label]` | Jump Not Equal Zero     | Jump to a label if `pop() != 0`
+0x54 | `JGTZ [label]` | Jump Greater Than Zero  | Jump to a label if `pop() > 0`
+0x55 | `JGEZ [label]` | Jump Greater Equal Zero | Jump to a label if `pop() >= 0`
+0x56 | `JLTZ [label]` | Jump Less Than Zero     | Jump to a label if `pop() < 0`
+0x57 | `JLEZ [label]` | Jump Less Equal Zero    | Jump to a label if `pop() <= 0`
+0x6? |                | **Memory Operations**   |
+0x60 | `LLOC [name]`  | Load Local              | Push local named `name`
+0x61 | `SLOC [name]`  | Store Local             | Pop and store local named `name`
+0x62 | `ADRL [name]`  | Address Local           | Push address of local named `name`
+0x63 | `LARG [name]`  | Load Argument           | Push argument named `name`
+0x64 | `SARG [name]`  | Store Argument          | Pop and store argument named `name`
+0x65 | `ADRA [name]`  | Address Argument        | Push address of argument named `name`
+0x66 | `LGLO [name]`  | Load Global             | Push global named `name`
+0x67 | `SGLO [name]`  | Store Global            | Pop and store global named `name`
+0x68 | `ADRG [name]`  | Address Global          | Push address of global named `name`
+0x69 | `READ`         | Read                    | Pop a pointer, push the value at it
+0x6A | `WRIT`         | Write                   | Pop a pointer `p`, pop `a`, write `a` to `p`
+0x7? |                | **Integer Arithmetic**  |
+0x70 | `IADD`         | Integer Add             | Push `pop() + pop()`
+0x71 | `ISUB`         | Integer Subtract        | Push `pop() - pop()`
+0x72 | `IMUL`         | Integer Multiply        | Push `pop() * pop()`
+0x73 | `IDIV`         | Integer Divide          | Push `pop() / pop()`
+0x74 | `IMOD`         | Integer Remainder       | Push `pop() % pop()`
+0x75 | `INEG`         | Integer Negate          | Push `-pop()`
+0x8? |                | **Float Arithmetic**    |
+0x80 | `FADD`         | Float Add               | Push `pop() + pop()`
+0x81 | `FSUB`         | Float Subtract          | Push `pop() - pop()`
+0x82 | `FMUL`         | Float Multiply          | Push `pop() * pop()`
+0x83 | `FDIV`         | Float Divide            | Push `pop() / pop()`
+0x84 | `FMOD`         | Float Remainder         | Push `pop() % pop()`
+0x85 | `FNEG`         | Float Negate            | Push `-pop()`
+0x9? |                | **Bitwise**             |
+0x90 | `BSHL`         | Bitwise Left Shift      | Push `pop() << pop()`
+0x91 | `BSHR`         | Bitwise Right Shift     | Push `pop() >> pop()`
+0x92 | `BAND`         | Bitwise And             | Push `pop() & pop()`
+0x93 | `BWOR`         | Bitwise Or              | Push `pop() or pop()`
+0x94 | `BXOR`         | Bitwise Xor             | Push `pop() ^ pop()`
 
 # Types
 
