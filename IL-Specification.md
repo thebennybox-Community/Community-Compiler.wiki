@@ -79,10 +79,11 @@ Byte | Code   | Arguments          | English                  | Description
 ...  | ...    | ...                | ...                      | ...
 0xE# |        |                    | **Meta**                 |
 0xE0 | `EXFN` | name, return, args | External Function        | Define an external function
-0xE1 | `INFN` | name, return, args | Internal Function        | Define an internal function
-0xE2 | `LOCL` | func, name, type   | Local                    | Define a local for a function
-0xE3 | `GLOB` | name, type         | Global                   | Define a global variable
-0xE4 | `DATA` | key, bytes         | Data                     | Arbitrary data (not accessible at runtime)
+0xE1 | `INFN` | name, return       | Internal Function        | Define an internal function
+0xE2 | `FPRM` | func, name, type   | Function Parameter       | Define an parameter for a function
+0xE3 | `FLOC` | func, name, type   | Function Local           | Define a local for a function
+0xE4 | `GLOB` | name, type         | Global                   | Define a global variable
+0xE5 | `DATA` | key, bytes         | Data                     | Arbitrary data (not accessible at runtime)
 0xF? |        |                    | **Reserved**             |
 0xFF | `NOOP` |                    | No Operation             | Nothing
 
