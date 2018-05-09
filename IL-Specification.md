@@ -3,22 +3,22 @@
 Byte | Code   | Arguments          | English                  | Description
 ---- | ------ | ------------------ | ------------------------ | --------------------------------------------
 0x0# |        |                    | **Push Numeric**         |
-0x00 | `PU08` |                    | Push u8                  | Push u8
-0x01 | `PU16` |                    | Push u16                 | Push u16
-0x02 | `PU32` |                    | Push u32                 | Push u32
-0x03 | `PU64` |                    | Push u64                 | Push u64
-0x04 | `PI08` |                    | Push i8                  | Push i8
-0x05 | `PI16` |                    | Push i16                 | Push i16
-0x06 | `PI32` |                    | Push i32                 | Push i32
-0x07 | `PI64` |                    | Push i64                 | Push i64
-0x08 | `PF32` |                    | Push f32                 | Push f32
-0x09 | `PF64` |                    | Push f64                 | Push f64
+0x00 | `PU08` | value              | Push u8                  | Push u8
+0x01 | `PU16` | value              | Push u16                 | Push u16
+0x02 | `PU32` | value              | Push u32                 | Push u32
+0x03 | `PU64` | value              | Push u64                 | Push u64
+0x04 | `PI08` | value              | Push i8                  | Push i8
+0x05 | `PI16` | value              | Push i16                 | Push i16
+0x06 | `PI32` | value              | Push i32                 | Push i32
+0x07 | `PI64` | value              | Push i64                 | Push i64
+0x08 | `PF32` | value              | Push f32                 | Push f32
+0x09 | `PF64` | value              | Push f64                 | Push f64
 0x1# |        |                    | **Push Misc**            |
-0x10 | `PTRU` |                    | Push true                | Push true
-0x11 | `PFLS` |                    | Push false               | Push false
-0x12 | `PSTR` |                    | Push str                 | Push str
-0x13 | `PFUN` |                    | Push function            | Push function
-0x14 | `PLBL` |                    | Push Label               | Push label
+0x10 | `PTRU` | value              | Push true                | Push true
+0x11 | `PFLS` | value              | Push false               | Push false
+0x12 | `PSTR` | value              | Push str                 | Push str
+0x13 | `PFUN` | value              | Push function            | Push function
+0x14 | `PLBL` | value              | Push Label               | Push label
 0x2# |        |                    | **Stack Operations**     |
 0x20 | `CAST` | type               | Cast                     | Pop the top and cast it to `type`
 0x21 | `DELE` |                    | Delete                   | Delete the top off the stack
@@ -30,20 +30,21 @@ Byte | Code   | Arguments          | English                  | Description
 0x32 | `CPGE` |                    | Compare Greater or Equal | Push `pop() >= pop()`
 0x33 | `CMPL` |                    | Compare Less Than        | Push `pop() < pop()`
 0x34 | `CPLE` |                    | Compare Less or Equal    | Push `pop() <= pop()`
+0x35 | `CPNE` |                    | Compare Not Equal        | Push `pop() != pop()`
 0x4# |        |                    | **Functions**            |
 0x40 | `FUNC` | name               | Function                 | Define a function
 0x41 | `RETN` |                    | Return                   | Return
 0x42 | `CALL` | name               | Call                     | Call a function (label)
-0x43 | `CALS` | return types       | Call Stack               | Pop a function off the stack and call it
+0x43 | `CALS` | return, types      | Call Stack               | Pop a function off the stack and call it
 0x5# |        |                    | **Jump**                 |
 0x50 | `LABL` | name               | Label                    | Define a label
-0x51 | `JUMP` | label              | Jump                     | Jump to a label
-0x52 | `JEQZ` | label              | Jump Equal Zero          | Jump to a label if `pop() == 0`
-0x53 | `JNEZ` | label              | Jump Not Equal Zero      | Jump to a label if `pop() != 0`
-0x54 | `JGTZ` | label              | Jump Greater Than Zero   | Jump to a label if `pop() > 0`
-0x55 | `JGEZ` | label              | Jump Greater Equal Zero  | Jump to a label if `pop() >= 0`
-0x56 | `JLTZ` | label              | Jump Less Than Zero      | Jump to a label if `pop() < 0`
-0x57 | `JLEZ` | label              | Jump Less Equal Zero     | Jump to a label if `pop() <= 0`
+0x51 | `JUMP` | name               | Jump                     | Jump to a label
+0x52 | `JEQZ` | name               | Jump Equal Zero          | Jump to a label if `pop() == 0`
+0x53 | `JNEZ` | name               | Jump Not Equal Zero      | Jump to a label if `pop() != 0`
+0x54 | `JGTZ` | name               | Jump Greater Than Zero   | Jump to a label if `pop() > 0`
+0x55 | `JGEZ` | name               | Jump Greater Equal Zero  | Jump to a label if `pop() >= 0`
+0x56 | `JLTZ` | name               | Jump Less Than Zero      | Jump to a label if `pop() < 0`
+0x57 | `JLEZ` | name               | Jump Less Equal Zero     | Jump to a label if `pop() <= 0`
 0x6# |        |                    | **Memory Operations**    |
 0x60 | `LLOC` | name               | Load Local               | Push local named `name`
 0x61 | `SLOC` | name               | Store Local              | Pop and store local named `name`
@@ -83,9 +84,18 @@ Byte | Code   | Arguments          | English                  | Description
 0xE2 | `FPRM` | func, name, type   | Function Parameter       | Define an parameter for a function
 0xE3 | `FLOC` | func, name, type   | Function Local           | Define a local for a function
 0xE4 | `GLOB` | name, type         | Global                   | Define a global variable
-0xE5 | `DATA` | key, bytes         | Data                     | Arbitrary data (not accessible at runtime)
+0xE5 | `DATA` | name, bytes        | Data                     | Arbitrary data (not accessible at runtime)
 0xF? |        |                    | **Reserved**             |
-0xFF | `NOOP` |                    | No Operation             | Nothing
+0xFF | `NOOP` |                    | No Operation             | Nothing6
+
+# Opcode Parameters
+
+Name     | Type   | Description
+-------- | ------ | -----------
+`name`   | string | u32, u8[]
+`return` | type   | u8
+`args`   | type[] | u8[]
+`bytes`  | byte[] | u32, u8[]
 
 # Types
 
@@ -101,9 +111,39 @@ Bits   | Hex | Type   | Description
 0b0111 | 0x7 | `i64`  | 8 byte signed int
 0b1000 | 0x8 | `f32`  | 4 byte float
 0b1001 | 0x9 | `f64`  | 8 byte float
-0b1011 | 0xA | `str`  | pointer to length: u32, chars: u8[]
-0b1100 | 0xB | `ptr`  | pointer: system dependent size
-0b1010 | 0xC | **?**  | **reserved**
+0b1010 | 0xA | `str`  | pointer to length: u32, chars: u8[]
+0b1011 | 0xB | `ptr`  | pointer: system dependent size
+0b1100 | 0xC | **?**  | **reserved**
 0b1101 | 0xD | **?**  | **reserved**
 0b1110 | 0xE | **?**  | **reserved**
 0b1111 | 0xF | `void` | 0 bytes
+
+# Text Format
+
+Opcodes in the text format start with the opcode name, followed by space separated arguments.
+
+Arrays are surrounded by `[]`, each element is space separated.
+
+Strings should be surrounded by quotes, identifiers should not. Identifiers are things like function names, local names, parameter names, types, etc.
+
+## Example:
+
+```
+EXFN printf i32 [str i32]
+PI32 8
+PI32 4
+IADD
+
+PSTR "8 + 4 = %d\n"
+CALL printf
+```
+
+# Binary format
+
+Opcodes in the binary format start with the opcode byte, followed by the arguments.
+
+All arrays are prefixed with a u32 length followed by the elements.
+
+## Example:
+
+_// TODO_
