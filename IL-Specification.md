@@ -86,7 +86,7 @@ Byte | Code   | Arguments          | English                  | Description
 0xE4 | `GLOB` | name, type         | Global                   | Define a global variable
 0xE5 | `DATA` | name, bytes        | Data                     | Arbitrary data (not accessible at runtime)
 0xF? |        |                    | **Reserved**             |
-0xFF | `NOOP` |                    | No Operation             | Nothing6
+0xFF | `NOOP` |                    | No Operation             | Nothing
 
 # Opcode Parameters
 
